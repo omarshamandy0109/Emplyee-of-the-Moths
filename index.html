@@ -328,12 +328,12 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
-            <h3 class="text-lg font-black text-gold-950 flex items-center gap-3"><i data-lucide="hard-hat" class="w-6 h-6 text-gold-600"></i><span>ترتيب العمال (أعلى 2 فائزين)</span></h3>
+            <h3 class="text-lg font-black text-gold-950 flex items-center gap-3"><i data-lucide="hard-hat" class="w-6 h-6 text-gold-600"></i><span>ترتيب العمال (الفائز الأول)</span></h3>
             <div class="h-56 w-full"><canvas id="annualChartW"></canvas></div>
             <div id="annualLeaderW" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
           </div>
           <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
-            <h3 class="text-lg font-black text-gold-950 flex items-center gap-3"><i data-lucide="user-cog" class="w-6 h-6 text-gold-600"></i><span>ترتيب المشرفين (أعلى 2 فائزين)</span></h3>
+            <h3 class="text-lg font-black text-gold-950 flex items-center gap-3"><i data-lucide="user-cog" class="w-6 h-6 text-gold-600"></i><span>ترتيب المشرفين (الفائز الأول)</span></h3>
             <div class="h-56 w-full"><canvas id="annualChartS"></canvas></div>
             <div id="annualLeaderS" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
           </div>
@@ -346,7 +346,7 @@
           <div class="flex justify-between items-center flex-wrap gap-4 border-b border-gold-200 pb-4">
             <div>
               <h3 class="text-xl font-black text-gold-950">أرشيف الشهور</h3>
-              <p class="text-sm text-slate-500 font-semibold mt-1">أعلى اثنين (2) فائزين من كل شهر</p>
+              <p class="text-sm text-slate-500 font-semibold mt-1">الفائز الأول من كل مجموعة في كل شهر</p>
             </div>
             <button onclick="openArchiveModal()" class="btn btn-green px-5 py-3 text-sm no-print"><i data-lucide="plus-circle" class="w-5 h-5"></i><span>بدء شهر جديد وأرشفة الحالي</span></button>
           </div>
@@ -357,7 +357,7 @@
           <div class="flex justify-between items-center flex-wrap gap-4 border-b border-gold-200 pb-4">
             <div>
               <h3 class="text-xl font-black text-gold-950">أرشيف الأعوام</h3>
-              <p class="text-sm text-slate-500 font-semibold mt-1">أعلى عاملَين وأعلى مشرفَين من كل عام</p>
+              <p class="text-sm text-slate-500 font-semibold mt-1">أول عامل وأول مشرف من كل عام</p>
             </div>
             <button onclick="openAnnualArchiveModal()" class="btn btn-green px-5 py-3 text-sm no-print"><i data-lucide="plus-circle" class="w-5 h-5"></i><span>أرشفة العام وبدء عام جديد</span></button>
           </div>
@@ -433,7 +433,7 @@
           <label class="block text-sm font-bold text-gold-900 mb-1.5">اسم الشهر الجديد (مثل: نوفمبر 2026)</label>
           <input type="text" id="newMonthNameInput" required value="نوفمبر 2026" class="field">
         </div>
-        <p class="text-xs text-slate-500 font-semibold leading-relaxed">سيتم أرشفة أعلى مرشحين (2) من الشهر الحالي، ثم تصفير أصوات المدراء وبدء دورة الشهر الجديد تلقائياً.</p>
+        <p class="text-xs text-slate-500 font-semibold leading-relaxed">سيتم أرشفة أعلى مرشح من كل مجموعة (Guest Contact و Non Guest Contact) من الشهر الحالي، ثم تصفير أصوات المدراء وبدء دورة الشهر الجديد تلقائياً.</p>
         <div class="flex justify-end gap-3 pt-3">
           <button type="button" onclick="closeArchiveModal()" class="btn btn-ghost px-5 py-3 text-sm">إلغاء</button>
           <button type="submit" class="btn btn-green px-5 py-3 text-sm">بدء الشهر الجديد</button>
@@ -451,7 +451,7 @@
           <label class="block text-sm font-bold text-gold-900 mb-1.5">العام الجديد (مثل: 2027)</label>
           <input type="text" id="newYearInput" required value="2027" class="field">
         </div>
-        <p class="text-xs text-slate-500 font-semibold leading-relaxed">سيتم أرشفة أعلى عاملَين وأعلى مشرفَين من العام الحالي، ثم تصفير أصوات العام وبدء الدورة الجديدة. قائمة مرشحي العام تبقى كما هي ويمكنك تعديلها.</p>
+        <p class="text-xs text-slate-500 font-semibold leading-relaxed">سيتم أرشفة أعلى عامل وأعلى مشرف من العام الحالي، ثم تصفير أصوات العام وبدء الدورة الجديدة. قائمة مرشحي العام تبقى كما هي ويمكنك تعديلها.</p>
         <div class="flex justify-end gap-3 pt-3">
           <button type="button" onclick="closeAnnualArchiveModal()" class="btn btn-ghost px-5 py-3 text-sm">إلغاء</button>
           <button type="submit" class="btn btn-green px-5 py-3 text-sm">بدء العام الجديد</button>
@@ -750,6 +750,24 @@
     }
 
     // ---------- تصويت الشهر ----------
+    // الفائز = صاحب أعلى أصوات في كل مجموعة (Guest / Non Guest) بشرط أن يكون له صوت واحد على الأقل
+    function monthlyGroupOf(c) { return c.group === 'Non Guest Contact' ? 'Non Guest Contact' : 'Guest Contact'; }
+    function monthlyWinnerIds(counts) {
+      const ids = new Set();
+      ['Guest Contact', 'Non Guest Contact'].forEach(g => {
+        const inGroup = defaultCandidates.filter(c => monthlyGroupOf(c) === g).sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0));
+        if (inGroup.length && (counts[inGroup[0].id] || 0) > 0) ids.add(inGroup[0].id);
+      });
+      return ids;
+    }
+    function monthlyTopPerGroup(counts) {
+      const out = [];
+      ['Guest Contact', 'Non Guest Contact'].forEach(g => {
+        const top = defaultCandidates.filter(c => monthlyGroupOf(c) === g).sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0))[0];
+        if (top) out.push(top);
+      });
+      return out;
+    }
     function monthlyCounts() {
       const counts = {};
       defaultCandidates.forEach(c => counts[c.id] = 0);
@@ -775,8 +793,9 @@
         closedBanner.classList.remove('hidden'); actionContainer.classList.add('hidden');
         instructionTxt.textContent = "تم إغلاق التصويت. إليك نتائج الفائزين النهائية المعتمدة:";
         if (sorted.length === 0) { guestGrid.innerHTML = `<div class="col-span-full text-center text-slate-500 py-8 font-bold">لا توجد مرشحين مضافين حالياً.</div>`; return; }
+        const wIds = monthlyWinnerIds(counts);
         sorted.forEach((c, idx) => {
-          const rank = counts[c.id] > 0 ? (idx === 0 ? 1 : (idx === 1 ? 2 : 0)) : 0;
+          const rank = wIds.has(c.id) ? 1 : 0;
           const html = candCardHTML(c, { votes: counts[c.id], rank, dark: c.group === 'Non Guest Contact' });
           (c.group === 'Non Guest Contact' ? nonGuestGrid : guestGrid).insertAdjacentHTML('beforeend', html);
         });
@@ -852,8 +871,8 @@
         .sort((a, b) => b.votes - a.votes);
     }
     function tieNote(ranked) {
-      return (ranked.length > 2 && ranked[1].votes > 0 && ranked[1].votes === ranked[2].votes)
-        ? 'تنبيه: يوجد تعادل على المركز الثاني — يُرجى الحسم من الإدارة.' : '';
+      return (ranked.length > 1 && ranked[0].votes > 0 && ranked[0].votes === ranked[1].votes)
+        ? 'تنبيه: يوجد تعادل على المركز الأول — يُرجى الحسم من الإدارة.' : '';
     }
     function annualVoted(mid) { return annualVotes.some(v => String(v.managerId) === String(mid)); }
 
@@ -871,8 +890,8 @@
         const rw = rankGroup(G_WORKERS), rs = rankGroup(G_SUPERVISORS);
         if (!rw.length) wGrid.innerHTML = `<div class="col-span-full text-center text-slate-400 py-4 text-sm font-bold">لا يوجد مرشحون في مجموعة العمال.</div>`;
         if (!rs.length) sGrid.innerHTML = `<div class="col-span-full text-center text-slate-400 py-4 text-sm font-bold">لا يوجد مرشحون في مجموعة المشرفين.</div>`;
-        rw.forEach((c, i) => wGrid.insertAdjacentHTML('beforeend', candCardHTML(c, { votes: c.votes, rank: c.votes > 0 && i < 2 ? i + 1 : 0 })));
-        rs.forEach((c, i) => sGrid.insertAdjacentHTML('beforeend', candCardHTML(c, { votes: c.votes, rank: c.votes > 0 && i < 2 ? i + 1 : 0, dark: true })));
+        rw.forEach((c, i) => wGrid.insertAdjacentHTML('beforeend', candCardHTML(c, { votes: c.votes, rank: c.votes > 0 && i < 1 ? 1 : 0 })));
+        rs.forEach((c, i) => sGrid.insertAdjacentHTML('beforeend', candCardHTML(c, { votes: c.votes, rank: c.votes > 0 && i < 1 ? 1 : 0, dark: true })));
         return;
       }
 
@@ -949,15 +968,15 @@
       icons();
     }
 
-    function leaderItem(c, idx, votes, winnersCount = 2) {
-      const win = idx < winnersCount && votes > 0;
-      const cls = idx === 0 && win ? 'bg-amber-50 border-amber-300' : (win ? 'bg-gold-50 border-gold-300' : 'bg-slate-50 border-slate-200/60');
-      const circ = idx === 0 ? 'bg-amber-500 text-white' : (idx === 1 ? 'bg-gold-600 text-white' : 'bg-slate-200 text-slate-700');
+    function leaderItem(c, idx, votes, winnersCount = 2, winOverride) {
+      const win = (typeof winOverride === 'boolean') ? winOverride : (idx < winnersCount && votes > 0);
+      const cls = win ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200/60';
+      const circ = win ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-700';
       return `<div class="flex items-center justify-between p-4 rounded-2xl border ${cls}">
         <div class="flex items-center gap-3.5">
           <span class="w-8 h-8 rounded-full ${circ} flex items-center justify-center font-black text-sm">${idx + 1}</span>
           <div>
-            <p class="font-black text-gold-950 text-base">${esc(c.name)} ${win ? (idx === 0 ? '🏆' : '🥈') : ''}</p>
+            <p class="font-black text-gold-950 text-base">${esc(c.name)} ${win ? '🏆' : ''}</p>
             <p class="text-xs text-slate-500 font-semibold">${esc(c.department)} <span class="text-[10px] text-gold-700">(${esc(c.group || '')})</span></p>
           </div>
         </div>
@@ -979,7 +998,8 @@
       $('statLeaderCandidate').textContent = (sorted.length && counts[sorted[0].id] > 0) ? sorted[0].name : "لا يوجد أصوات";
 
       if (!sorted.length) lb.innerHTML = `<p class="text-slate-400 text-xs text-center">لا توجد مرشحين مسجلين.</p>`;
-      sorted.forEach((c, idx) => lb.insertAdjacentHTML('beforeend', leaderItem(c, idx, counts[c.id] || 0)));
+      const wIdsDash = monthlyWinnerIds(counts);
+      sorted.forEach((c, idx) => lb.insertAdjacentHTML('beforeend', leaderItem(c, idx, counts[c.id] || 0, 1, wIdsDash.has(c.id))));
 
       drawBar('resultsChart', sorted.map(c => c.name || ''), sorted.map(c => counts[c.id] || 0), 'rgba(184,144,66,.88)');
     }
@@ -997,7 +1017,7 @@
         const ranked = rankGroup(g);
         const box = $(listId); box.innerHTML = '';
         if (!ranked.length) box.innerHTML = `<p class="text-slate-400 text-xs text-center py-3">لا يوجد مرشحون في هذه المجموعة. أضفهم من تبويب «مرشحو العام».</p>`;
-        ranked.forEach((c, i) => box.insertAdjacentHTML('beforeend', leaderItem(c, i, c.votes)));
+        ranked.forEach((c, i) => box.insertAdjacentHTML('beforeend', leaderItem(c, i, c.votes, 1)));
         const note = tieNote(ranked);
         if (note) box.insertAdjacentHTML('beforeend', `<p class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-3">${note}</p>`);
         drawBar(chartId, ranked.map(c => c.name || ''), ranked.map(c => c.votes), color);
@@ -1067,7 +1087,7 @@
                   <button onclick="openArchiveReport('annual',${i})" class="btn btn-gold px-3 py-1.5 text-xs no-print"><i data-lucide="printer" class="w-4 h-4"></i><span>طباعة</span></button>
                 </div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">${col('🏆 أفضل عاملَين', item.workers)}${col('🏆 أفضل مشرفَين', item.supervisors)}</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">${col('🏆 أفضل عامل', item.workers)}${col('🏆 أفضل مشرف', item.supervisors)}</div>
             </div>`);
         });
       }
@@ -1081,8 +1101,7 @@
       e.preventDefault();
       const newMonthName = $('newMonthNameInput').value.trim();
       const counts = monthlyCounts();
-      const sorted = [...defaultCandidates].sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0));
-      const topTwo = sorted.slice(0, 2).map(c => ({ name: c.name, title: c.title, department: c.department, group: c.group, votes: counts[c.id] || 0 }));
+      const topTwo = monthlyTopPerGroup(counts).map(c => ({ name: c.name, title: c.title, department: c.department, group: c.group, votes: counts[c.id] || 0 }));
       const votedCount = defaultManagers.filter(m => m.hasVoted || votesList.some(v => String(v.managerId) === String(m.id))).length;
 
       if (!monthlyArchive) monthlyArchive = [];
@@ -1113,7 +1132,7 @@
     function handleAnnualArchiveSubmit(e) {
       e.preventDefault();
       const newYear = $('newYearInput').value.trim();
-      const pick = g => rankGroup(g).slice(0, 2).map(c => ({ name: c.name, title: c.title, department: c.department, votes: c.votes }));
+      const pick = g => rankGroup(g).slice(0, 1).map(c => ({ name: c.name, title: c.title, department: c.department, votes: c.votes }));
       const voted = defaultManagers.filter(m => annualVoted(m.id)).length;
 
       if (!annualArchive) annualArchive = [];
@@ -1155,9 +1174,9 @@
         <div class="sign-box">إعداد: الموارد البشرية</div><div class="sign-box">مراجعة: مدير الموارد البشرية</div><div class="sign-box">اعتماد: المدير العام</div></div>
         <p style="text-align:center;font-size:11px;color:#94a3b8;margin-top:22px">SUNRISE Grand Select Montemare Resort — وثيقة رسمية صادرة من نظام اختيار العامل المثالي</p>`;
     }
-    function rowsTable(list, cols, winners = 2) {
+    function rowsTable(list, cols, isWin = (c, i) => i < 2 && c.votes > 0) {
       return `<table class="rpt-table"><thead><tr><th style="width:44px">#</th>${cols.map(c => `<th>${c[0]}</th>`).join('')}<th style="width:80px">الأصوات</th><th style="width:70px">النتيجة</th></tr></thead><tbody>${
-        list.length ? list.map((c, i) => `<tr class="${i < winners && c.votes > 0 ? 'win' : ''}"><td>${i + 1}</td>${cols.map(col => `<td>${esc(c[col[1]])}</td>`).join('')}<td>${c.votes}</td><td>${i < winners && c.votes > 0 ? '🏆 فائز' : '—'}</td></tr>`).join('')
+        list.length ? list.map((c, i) => `<tr class="${isWin(c, i) ? 'win' : ''}"><td>${i + 1}</td>${cols.map(col => `<td>${esc(c[col[1]])}</td>`).join('')}<td>${c.votes}</td><td>${isWin(c, i) ? '🏆 فائز' : '—'}</td></tr>`).join('')
           : `<tr><td colspan="${cols.length + 3}" style="text-align:center;color:#94a3b8">لا توجد بيانات.</td></tr>`}</tbody></table>`;
     }
 
@@ -1169,7 +1188,7 @@
       const cols = [['المرشح', 'name'], ['المسمى الوظيفي', 'title'], ['القسم', 'department'], ['المجموعة', 'group']];
       return reportHeader('تقرير نتائج اختيار العامل المثالي', 'دورة شهر ' + esc(currentCycleMonth)) +
         statsRow([['إجمالي المدراء', total], ['المشاركون', voted], ['نسبة المشاركة', (total ? Math.round(voted / total * 100) : 0) + '%']]) +
-        `<div class="rpt-h">الترتيب النهائي للمرشحين</div>` + rowsTable(sorted, cols) + signatures();
+        `<div class="rpt-h">الترتيب النهائي للمرشحين (الفائز الأول من كل مجموعة)</div>` + rowsTable(sorted, cols, (c) => monthlyWinnerIds(counts).has(c.id)) + signatures();
     }
 
     function annualReportHTML(ctx) {
@@ -1186,8 +1205,8 @@
       const note = ctx ? '' : [tieNote(rw) && ('العمال: ' + tieNote(rw)), tieNote(rs) && ('المشرفون: ' + tieNote(rs))].filter(Boolean).join(' — ');
       return reportHeader('تقرير نتائج العامل المثالي السنوي', 'دورة عام ' + esc(year) + (ctx ? ' (أرشيف)' : '')) +
         statsRow([['إجمالي المدراء', total], ['المشاركون', voted], ['نسبة المشاركة', (total ? Math.round(voted / total * 100) : 0) + '%']]) +
-        `<div class="rpt-h">مجموعة العمال ${ctx ? '— الفائزان' : '— الترتيب (أعلى 2 فائزين)'}</div>` + rowsTable(rw, cols) +
-        `<div class="rpt-h">مجموعة المشرفين ${ctx ? '— الفائزان' : '— الترتيب (أعلى 2 فائزين)'}</div>` + rowsTable(rs, cols) +
+        `<div class="rpt-h">مجموعة العمال ${ctx ? '— الفائز' : '— الترتيب (الفائز الأول)'}</div>` + rowsTable(rw, cols, ctx ? () => true : (c, i) => i < 1 && c.votes > 0) +
+        `<div class="rpt-h">مجموعة المشرفين ${ctx ? '— الفائز' : '— الترتيب (الفائز الأول)'}</div>` + rowsTable(rs, cols, ctx ? () => true : (c, i) => i < 1 && c.votes > 0) +
         (note ? `<p style="margin-top:12px;font-size:12px;font-weight:800;color:#b45309">⚠️ ${note}</p>` : '') + signatures();
     }
 
@@ -1196,7 +1215,7 @@
       const cols = [['المرشح', 'name'], ['المسمى الوظيفي', 'title'], ['القسم', 'department'], ['المجموعة', 'group']];
       return reportHeader('تقرير نتائج اختيار العامل المثالي', 'دورة شهر ' + esc(item.monthName) + ' (أرشيف)') +
         statsRow([['المشاركون', item.votedCount || 0]]) +
-        `<div class="rpt-h">الفائزان</div>` + rowsTable(list, cols) + signatures();
+        `<div class="rpt-h">الفائزان (الأول من كل مجموعة)</div>` + rowsTable(list, cols, () => true) + signatures();
     }
 
     function showReport(html) {
